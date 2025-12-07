@@ -1,0 +1,273 @@
+.coming-soon-page {
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+/* Hero */
+.coming-soon-hero {
+    padding: var(--space-16) 0;
+    text-align: center;
+    background: linear-gradient(to bottom,
+            rgba(255, 107, 53, 0.1) 0%,
+            transparent 100%);
+}
+
+.coming-soon-hero h1 {
+    font-size: var(--text-5xl);
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+}
+
+.coming-soon-hero p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+}
+
+/* Content */
+.coming-soon-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-bottom: var(--space-16);
+}
+
+/* Card */
+.coming-soon-card {
+    position: relative;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+}
+
+.movie-backdrop {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.backdrop-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right,
+            rgba(10, 10, 26, 0.98) 0%,
+            rgba(10, 10, 26, 0.9) 40%,
+            rgba(10, 10, 26, 0.7) 100%);
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 200px 1fr 150px;
+    gap: var(--space-8);
+    padding: var(--space-8);
+}
+
+/* Poster Column */
+.movie-poster-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.movie-poster {
+    width: 100%;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.trailer-btn {
+    padding: var(--space-3);
+    background: var(--color-bg-glass);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.trailer-btn:hover {
+    background: var(--color-accent-primary);
+    border-color: var(--color-accent-primary);
+}
+
+/* Info Column */
+.movie-info-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.movie-badges {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.badge {
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-bg-glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.movie-title {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+}
+
+.movie-meta {
+    display: flex;
+    gap: var(--space-6);
+    margin-bottom: var(--space-4);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.movie-synopsis {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+}
+
+.movie-crew {
+    display: flex;
+    gap: var(--space-8);
+    margin-bottom: var(--space-6);
+}
+
+.crew-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.crew-item .label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.crew-item .value {
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+}
+
+.notify-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: var(--color-accent-gradient);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: white;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    width: fit-content;
+}
+
+.notify-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.notify-btn.active {
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-secondary);
+}
+
+/* Countdown Column */
+.countdown-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.countdown-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    background: var(--color-accent-gradient);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-glow);
+}
+
+.countdown-number {
+    font-size: var(--text-4xl);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.countdown-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .card-content {
+        grid-template-columns: 160px 1fr;
+    }
+
+    .countdown-col {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .coming-soon-hero h1 {
+        font-size: var(--text-3xl);
+    }
+
+    .card-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .movie-poster-col {
+        align-items: center;
+    }
+
+    .movie-poster {
+        max-width: 200px;
+    }
+
+    .movie-badges,
+    .movie-meta,
+    .movie-crew {
+        justify-content: center;
+    }
+
+    .notify-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .backdrop-overlay {
+        background: linear-gradient(to bottom,
+                rgba(10, 10, 26, 0.6) 0%,
+                rgba(10, 10, 26, 0.98) 100%);
+    }
+}
